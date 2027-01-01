@@ -361,18 +361,17 @@ document.addEventListener("keydown", (event) => {
    6. RESPONSIVE NAVIGATION
 ======================================== */
 
-document.addEventListener("click", (event) => {
-    if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-        navMenu.classList.remove("active");
-    }
-});
-
 const menuToggle =
     document.getElementById("menuToggle");
 
 const navMenu =
     document.getElementById("navMenu");
 
+document.addEventListener("click", (event) => {
+    if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+        navMenu.classList.remove("active");
+    }
+});
 
 menuToggle.addEventListener("click", () => {
 
