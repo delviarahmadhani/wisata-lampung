@@ -210,6 +210,8 @@ function displayDestinations(data) {
 
 function filterDestinations() {
 
+    localStorage.setItem("lastSearchKeyword", searchInput.value);
+    
     const keyword =
         searchInput.value.toLowerCase().trim();
 
