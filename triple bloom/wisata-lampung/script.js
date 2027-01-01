@@ -512,8 +512,13 @@ window.addEventListener("scroll", () => {
 const sections = document.querySelectorAll("section[id]");
 window.addEventListener("scroll", () => {
     const scrollPos = window.scrollY + 150;
+    const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     sections.forEach((sec) => {
-        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+        const inView = atBottom
+            ? sec === sections[sections.length - 1]
+            : scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight;
+        if (inView) {
             navLinks.forEach((link) => {
                 link.classList.remove("active");
                 if (link.getAttribute("href") === `#${sec.id}`) {
