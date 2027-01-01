@@ -546,6 +546,24 @@ navLinks.forEach((link) => {
 });
 
 
+// aria-current mengikuti menu yang aktif
+function updateCurrentLink() {
+    navLinks.forEach((link) => {
+        if (link.classList.contains("active")) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+const currentLinkObserver = new MutationObserver(updateCurrentLink);
+navLinks.forEach((link) => {
+    currentLinkObserver.observe(link, { attributes: true, attributeFilter: ["class"] });
+});
+updateCurrentLink();
+
+
 /* ========================================
    8. MENAMPILKAN DATA AWAL
 ======================================== */
