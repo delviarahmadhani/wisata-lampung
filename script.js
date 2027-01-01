@@ -161,11 +161,6 @@ function displayDestinations(data) {
                 >
 
             </div>
-        </div>
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Foto+Wisata'"
-                >
-
-            </div>
 
             <div class="card-content">
 
