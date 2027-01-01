@@ -367,7 +367,7 @@ function showDetail(item) {
         shareWaButton.textContent = "Bagikan ke WhatsApp →";
         mapsButton.parentNode.appendChild(shareWaButton);
     }
-    const shareText = `Yuk liburan ke ${item.name} (${item.location})! ${item.description}`;
+    const shareText = `Yuk liburan ke ${item.name} (${item.location})! ${item.description}\nLokasi: ${mapsButton.href}`;
     shareWaButton.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
     // Menampilkan modal
