@@ -446,6 +446,20 @@ window.addEventListener("scroll", () => {
         navbar.style.boxShadow = "0 2px 15px rgba(0, 0, 0, 0.04)";
     }
 });
+const sections = document.querySelectorAll("section[id]");
+window.addEventListener("scroll", () => {
+    const scrollPos = window.scrollY + 150;
+    sections.forEach((sec) => {
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${sec.id}`) {
+                    link.classList.add("active");
+                }
+            });
+        }
+    });
+});
 
 navLinks.forEach((link) => {
 
