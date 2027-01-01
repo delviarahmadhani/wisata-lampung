@@ -501,6 +501,8 @@ navLinks.forEach((link) => {
 
 document.addEventListener("keydown", (event) => {
     if (event.key === "/" &&
+        !event.ctrlKey && !event.metaKey && !event.altKey &&
+        !event.target.closest("input, textarea, select") &&
         document.activeElement !== searchInput &&
         detailModal.style.display !== "flex") {
         event.preventDefault();
