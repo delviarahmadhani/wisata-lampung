@@ -309,37 +309,63 @@ function showDetail(item) {
         "https://www.google.com/maps/search/?api=1&query=" +
         encodeURIComponent(item.name + " " + item.location);
 
-let shareWaButton = document.getElementById("modalShareWa");
-if (!shareWaButton) {
-    shareWaButton = document.createElement("a");
-    shareWaButton.id = "modalShareWa";
-    shareWaButton.target = "_blank";
-    shareWaButton.rel = "noopener noreferrer";
-    shareWaButton.className = "btn-secondary";
-    shareWaButton.style.marginLeft = "20px";
-    shareWaButton.textContent = "Bagikan ke WhatsApp →";
-    mapsButton.parentNode.appendChild(shareWaButton);
-}
-const shareText = `Yuk liburan ke ${item.name} (${item.location})! ${item.description}`;
-shareWaButton.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+    let shareWaButton = document.getElementById("modalShareWa");
+    if (!shareWaButton) {
+        shareWaButton = document.createElement("a");
+        shareWaButton.id = "modalShareWa";
+        shareWaButton.target = "_blank";
+        shareWaButton.rel = "noopener noreferrer";
+        shareWaButton.className = "btn-secondary";
+        shareWaButton.style.marginLeft = "20px";
+        shareWaButton.textContent = "Bagikan ke WhatsApp →";
+        mapsButton.parentNode.appendChild(shareWaButton);
+    }
+    const shareText = `Yuk liburan ke ${item.name} (${item.location})! ${item.description}`;
+    shareWaButton.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
     // Menampilkan modal
     detailModal.style.display = "flex";
 
     document.body.style.overflow = "hidden";
+    document.title = `${item.name} | Explore Lampung`;
 
 }
 
 
 // Fungsi menutup modal
 function hideDetail() {
-
     detailModal.style.display = "none";
-
     document.body.style.overflow = "auto";
-
+    document.title = "Explore Lampung | Discover Hidden Paradise";
 }
 
+
+// Tombol close
+closeModal.addEventListener("click", hideDetail);
+
+
+// Klik bagian luar modal
+detailModal.addEventListener("click", (event) => {
+
+    if (event.target === detailModal) {
+
+        hideDetail();
+
+    }
+
+});
+
+
+// Menutup modal dengan tombol ESC
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        hideDetail();
+
+    }
+
+});
 
 // Tombol close
 closeModal.addEventListener("click", hideDetail);
