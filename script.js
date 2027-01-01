@@ -461,7 +461,9 @@ navLinks.forEach((link) => {
 ======================================== */
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "/" && document.activeElement !== searchInput) {
+    if (event.key === "/" &&
+        document.activeElement !== searchInput &&
+        detailModal.style.display !== "flex") {
         event.preventDefault();
         searchInput.focus();
     }
