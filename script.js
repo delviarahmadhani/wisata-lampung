@@ -482,6 +482,13 @@ navLinks.forEach((link) => {
    8. MENAMPILKAN DATA AWAL
 ======================================== */
 
+document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== searchInput) {
+        event.preventDefault();
+        searchInput.focus();
+    }
+});
+
 filterDestinations();
 
 console.log("Explore Lampung berhasil dijalankan!");
