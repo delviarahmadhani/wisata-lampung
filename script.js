@@ -171,7 +171,9 @@ function displayDestinations(data) {
                 </p>
 
                 <p class="card-description">
-                    ${item.description.substring(0, 100)}...
+                    ${item.description.length > 100
+                        ? item.description.substring(0, 100).trim() + "..."
+                        : item.description}
                 </p>
 
                 <button class="detail-btn" type="button">
