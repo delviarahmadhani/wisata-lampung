@@ -403,7 +403,7 @@ navLinks.forEach((link) => {
    8. MENAMPILKAN DATA AWAL
 ======================================== */
 
-displayDestinations(destinations);
+filterDestinations();
 
 console.log("Explore Lampung berhasil dijalankan!");
 console.log("Jumlah destinasi:", destinations.length);
