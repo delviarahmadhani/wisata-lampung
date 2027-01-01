@@ -140,6 +140,20 @@ function displayDestinations(data) {
             ? `Destinasi wisata "${keyword}" tidak ditemukan.`
             : "Destinasi wisata tidak ditemukan.";
 
+        const resetButton = document.createElement("button");
+        resetButton.type = "button";
+        resetButton.className = "detail-btn reset-btn";
+        resetButton.textContent = "Tampilkan semua destinasi";
+        resetButton.style.display = "block";
+        resetButton.style.margin = "20px auto 0";
+        resetButton.addEventListener("click", () => {
+            searchInput.value = "";
+            categoryFilter.value = "all";
+            filterDestinations();
+            searchInput.focus();
+        });
+        emptyMessage.appendChild(resetButton);
+
         emptyMessage.style.display = "block";
 
         return;
