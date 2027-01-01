@@ -761,3 +761,12 @@ select {
     }
 
 }
+
+/* Fokus keyboard */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+.search-box:focus-within {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
