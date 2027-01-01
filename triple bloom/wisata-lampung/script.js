@@ -224,11 +224,12 @@ function filterDestinations() {
 
     const filteredData = destinations.filter((item) => {
 
+        const searchableText =
+            `${item.name} ${item.location} ${item.category} ${item.description}`.toLowerCase();
+
+        // Setiap kata harus ditemukan, urutannya bebas
         const matchKeyword =
-    item.name.toLowerCase().includes(keyword) ||
-    item.location.toLowerCase().includes(keyword) ||
-    item.category.toLowerCase().includes(keyword) ||
-    item.description.toLowerCase().includes(keyword);
+            keyword.split(/\s+/).every((word) => searchableText.includes(word));
 
 
         const matchCategory =
