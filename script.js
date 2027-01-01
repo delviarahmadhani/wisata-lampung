@@ -384,6 +384,11 @@ menuToggle.addEventListener("click", () => {
 });
 
 
+// Selaraskan status menu untuk pembaca layar
+new MutationObserver(() => {
+    menuToggle.setAttribute("aria-expanded", navMenu.classList.contains("active"));
+}).observe(navMenu, { attributes: true, attributeFilter: ["class"] });
+
 // Menutup menu ketika link diklik
 const navLinks =
     document.querySelectorAll(".nav-link");
