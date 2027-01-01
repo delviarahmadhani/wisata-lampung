@@ -112,7 +112,10 @@ const detailModal =
 
 const closeModal =
     document.getElementById("closeModal");
-
+const savedKeyword = localStorage.getItem("lastSearchKeyword");
+if (savedKeyword) {
+    searchInput.value = savedKeyword;
+}
 
 /* ========================================
    3. MENAMPILKAN DESTINASI
