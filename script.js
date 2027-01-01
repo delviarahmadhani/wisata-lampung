@@ -414,6 +414,22 @@ detailModal.addEventListener("click", (event) => {
 });
 
 
+// Tombol Tab hanya berputar di dalam jendela detail
+detailModal.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+
+    const focusable = detailModal.querySelectorAll("button, a[href]");
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const edge = event.shiftKey ? first : last;
+
+    if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    }
+});
+
+
 // Menutup modal dengan tombol ESC
 document.addEventListener("keydown", (event) => {
 
