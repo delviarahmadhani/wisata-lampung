@@ -209,7 +209,11 @@ function displayDestinations(data) {
 
 function filterDestinations() {
 
-    localStorage.setItem("lastSearchKeyword", searchInput.value);
+    try {
+        localStorage.setItem("lastSearchKeyword", searchInput.value);
+    } catch (error) {
+        // Penyimpanan diblokir: pencarian tetap berjalan
+    }
 
     const keyword =
         searchInput.value.toLowerCase().trim();
@@ -245,9 +249,10 @@ function filterDestinations() {
 
 
 // Kembalikan kata kunci pencarian terakhir
-const savedKeyword = localStorage.getItem("lastSearchKeyword");
-if (savedKeyword) {
-    searchInput.value = savedKeyword;
+try {
+    searchInput.value = localStorage.getItem("lastSearchKeyword") || "";
+} catch (error) {
+    searchInput.value = "";
 }
 
 // Event pencarian
