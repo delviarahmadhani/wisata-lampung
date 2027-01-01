@@ -397,9 +397,15 @@ closeModal.addEventListener("click", hideDetail);
 
 
 // Klik bagian luar modal
+let pressedOnBackdrop = false;
+
+detailModal.addEventListener("mousedown", (event) => {
+    pressedOnBackdrop = event.target === detailModal;
+});
+
 detailModal.addEventListener("click", (event) => {
 
-    if (event.target === detailModal) {
+    if (event.target === detailModal && pressedOnBackdrop) {
 
         hideDetail();
 
