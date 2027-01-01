@@ -318,6 +318,12 @@ function showDetail(item) {
     lastFocused = document.activeElement;
 
     // Foto
+    const modalImage = document.getElementById("modalImage");
+    modalImage.onerror = () => {
+        modalImage.onerror = null;
+        modalImage.src = "https://placehold.co/600x400?text=Foto+Wisata";
+    };
+
     document.getElementById("modalImage").src =
         item.image;
 
