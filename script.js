@@ -112,10 +112,6 @@ const detailModal =
 
 const closeModal =
     document.getElementById("closeModal");
-const savedKeyword = localStorage.getItem("lastSearchKeyword");
-if (savedKeyword) {
-    searchInput.value = savedKeyword;
-}
 
 /* ========================================
    3. MENAMPILKAN DESTINASI
@@ -245,6 +241,12 @@ function filterDestinations() {
 
 }
 
+
+// Kembalikan kata kunci pencarian terakhir
+const savedKeyword = localStorage.getItem("lastSearchKeyword");
+if (savedKeyword) {
+    searchInput.value = savedKeyword;
+}
 
 // Event pencarian
 searchInput.addEventListener(
