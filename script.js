@@ -187,20 +187,15 @@ function displayDestinations(data) {
         `;
 
 
-        // Tombol detail
+        // Tombol detail dan foto kartu
         const detailButton =
             card.querySelector(".detail-btn");
 
-        detailButton.addEventListener("click", () => {
+        const cardImage =
+            card.querySelector(".destination-image");
 
-            const cardImage = card.querySelector(".destination-image");
-cardImage.style.cursor = "pointer";
-cardImage.addEventListener("click", () => {
-    showDetail(item);
-});
-            showDetail(item);
-
-        });
+        detailButton.addEventListener("click", () => showDetail(item));
+        cardImage.addEventListener("click", () => showDetail(item));
 
 
         destinationList.appendChild(card);
