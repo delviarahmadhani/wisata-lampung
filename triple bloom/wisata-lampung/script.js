@@ -478,6 +478,10 @@ new MutationObserver(() => {
     menuToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
 }).observe(navMenu, { attributes: true, attributeFilter: ["class"] });
 
+window.matchMedia("(min-width: 601px)").addEventListener("change", (event) => {
+    if (event.matches) navMenu.classList.remove("active");
+});
+
 // Menutup menu ketika link diklik
 const navLinks =
     document.querySelectorAll(".nav-link");
