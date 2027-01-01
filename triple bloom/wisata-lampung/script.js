@@ -473,7 +473,9 @@ document.addEventListener("keydown", (event) => {
 
 // Selaraskan status menu untuk pembaca layar
 new MutationObserver(() => {
-    menuToggle.setAttribute("aria-expanded", navMenu.classList.contains("active"));
+    const isOpen = navMenu.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
 }).observe(navMenu, { attributes: true, attributeFilter: ["class"] });
 
 // Menutup menu ketika link diklik
