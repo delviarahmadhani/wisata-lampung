@@ -367,6 +367,7 @@ function showDetail(item) {
     // Menampilkan modal
     detailModal.style.display = "flex";
     closeModal.focus();
+    detailModal.querySelector(".modal-content").scrollTop = 0;
 
     document.body.style.overflow = "hidden";
     document.title = `${item.name} | Explore Lampung`;
