@@ -308,7 +308,7 @@ function showDetail(item) {
         shareWaButton.target = "_blank";
         shareWaButton.rel = "noopener noreferrer";
         shareWaButton.className = "btn-secondary";
-        shareWaButton.style.marginLeft = "20px";
+        shareWaButton.classList.add("share-wa");
         shareWaButton.textContent = "Bagikan ke WhatsApp →";
         mapsButton.parentNode.appendChild(shareWaButton);
     }
