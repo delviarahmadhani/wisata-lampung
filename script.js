@@ -268,7 +268,11 @@ categoryFilter.addEventListener(
    5. DETAIL DESTINASI / MODAL
 ======================================== */
 
+let lastFocused = null;
+
 function showDetail(item) {
+
+    lastFocused = document.activeElement;
 
     // Foto
     document.getElementById("modalImage").src =
@@ -319,6 +323,7 @@ function showDetail(item) {
 
     // Menampilkan modal
     detailModal.style.display = "flex";
+    closeModal.focus();
 
     document.body.style.overflow = "hidden";
     document.title = `${item.name} | Explore Lampung`;
@@ -328,7 +333,10 @@ function showDetail(item) {
 
 // Fungsi menutup modal
 function hideDetail() {
+    if (detailModal.style.display !== "flex") return;
+
     detailModal.style.display = "none";
+    if (lastFocused) lastFocused.focus();
     document.body.style.overflow = "auto";
     document.title = "Explore Lampung | Discover Hidden Paradise";
 }
