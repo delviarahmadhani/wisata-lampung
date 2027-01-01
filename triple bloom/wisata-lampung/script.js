@@ -362,34 +362,6 @@ document.addEventListener("keydown", (event) => {
 
 });
 
-// Tombol close
-closeModal.addEventListener("click", hideDetail);
-
-
-// Klik bagian luar modal
-detailModal.addEventListener("click", (event) => {
-
-    if (event.target === detailModal) {
-
-        hideDetail();
-
-    }
-
-});
-
-
-// Menutup modal dengan tombol ESC
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-
-        hideDetail();
-
-    }
-
-});
-
-
 /* ========================================
    6. RESPONSIVE NAVIGATION
 ======================================== */
