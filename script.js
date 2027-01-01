@@ -150,12 +150,18 @@ function displayDestinations(data) {
 
         card.innerHTML = `
 
-            <div class="card-image-wrapper">
+           <div class="card-image-wrapper">
 
                 <img
                     src="${item.image}"
                     alt="${item.name}"
                     class="destination-image"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Foto+Wisata'"
+                >
+
+            </div>
+        </div>
                     onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Foto+Wisata'"
                 >
 
