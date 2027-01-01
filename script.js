@@ -211,7 +211,7 @@ function displayDestinations(data) {
 function filterDestinations() {
 
     localStorage.setItem("lastSearchKeyword", searchInput.value);
-    
+
     const keyword =
         searchInput.value.toLowerCase().trim();
 
@@ -222,12 +222,10 @@ function filterDestinations() {
     const filteredData = destinations.filter((item) => {
 
         const matchKeyword =
-
-            item.name.toLowerCase().includes(keyword) ||
-
-            item.location.toLowerCase().includes(keyword) ||
-
-            item.category.toLowerCase().includes(keyword);
+    item.name.toLowerCase().includes(keyword) ||
+    item.location.toLowerCase().includes(keyword) ||
+    item.category.toLowerCase().includes(keyword) ||
+    item.description.toLowerCase().includes(keyword);
 
 
         const matchCategory =
