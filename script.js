@@ -198,6 +198,11 @@ function displayDestinations(data) {
 
         detailButton.addEventListener("click", () => {
 
+            const cardImage = card.querySelector(".destination-image");
+cardImage.style.cursor = "pointer";
+cardImage.addEventListener("click", () => {
+    showDetail(item);
+});
             showDetail(item);
 
         });
