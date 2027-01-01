@@ -117,6 +117,13 @@ const closeModal =
    3. MENAMPILKAN DESTINASI
 ======================================== */
 
+function shortenText(text, limit) {
+    if (text.length <= limit) return text;
+
+    const cut = text.slice(0, limit + 1);
+    return cut.slice(0, cut.lastIndexOf(" ")).replace(/[.,;:]$/, "") + "...";
+}
+
 function displayDestinations(data) {
 
     destinationList.innerHTML = "";
@@ -171,9 +178,7 @@ function displayDestinations(data) {
                 </p>
 
                 <p class="card-description">
-                    ${item.description.length > 100
-                        ? item.description.substring(0, 100).trim() + "..."
-                        : item.description}
+                    ${shortenText(item.description, 100)}
                 </p>
 
                 <button class="detail-btn" type="button">
