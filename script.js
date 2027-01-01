@@ -135,6 +135,11 @@ function displayDestinations(data) {
     // Jika data kosong
     if (data.length === 0) {
 
+        const keyword = searchInput.value.trim();
+        emptyMessage.textContent = keyword
+            ? `Destinasi wisata "${keyword}" tidak ditemukan.`
+            : "Destinasi wisata tidak ditemukan.";
+
         emptyMessage.style.display = "block";
 
         return;
