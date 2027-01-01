@@ -130,7 +130,7 @@ function displayDestinations(data) {
 
     // Menghitung jumlah destinasi
     destinationCount.textContent =
-        `${String(data.length).padStart(2, "0")} DESTINATIONS`;
+        `${String(data.length).padStart(2, "0")} ${data.length === 1 ? "DESTINATION" : "DESTINATIONS"}`;
 
     // Jika data kosong
     if (data.length === 0) {
