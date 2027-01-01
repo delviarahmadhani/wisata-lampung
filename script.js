@@ -287,6 +287,15 @@ searchInput.addEventListener(
 );
 
 
+searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && searchInput.value) {
+        event.preventDefault();
+        searchInput.value = "";
+        filterDestinations();
+    }
+});
+
+
 // Event filter kategori
 categoryFilter.addEventListener(
     "change",
