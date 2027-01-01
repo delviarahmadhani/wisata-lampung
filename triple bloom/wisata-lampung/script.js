@@ -464,6 +464,13 @@ menuToggle.addEventListener("click", () => {
 });
 
 
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navMenu.classList.contains("active")) {
+        navMenu.classList.remove("active");
+        menuToggle.focus();
+    }
+});
+
 // Selaraskan status menu untuk pembaca layar
 new MutationObserver(() => {
     menuToggle.setAttribute("aria-expanded", navMenu.classList.contains("active"));
