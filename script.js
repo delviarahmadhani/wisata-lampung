@@ -309,6 +309,19 @@ function showDetail(item) {
         "https://www.google.com/maps/search/?api=1&query=" +
         encodeURIComponent(item.name + " " + item.location);
 
+let shareWaButton = document.getElementById("modalShareWa");
+if (!shareWaButton) {
+    shareWaButton = document.createElement("a");
+    shareWaButton.id = "modalShareWa";
+    shareWaButton.target = "_blank";
+    shareWaButton.rel = "noopener noreferrer";
+    shareWaButton.className = "btn-secondary";
+    shareWaButton.style.marginLeft = "20px";
+    shareWaButton.textContent = "Bagikan ke WhatsApp →";
+    mapsButton.parentNode.appendChild(shareWaButton);
+}
+const shareText = `Yuk liburan ke ${item.name} (${item.location})! ${item.description}`;
+shareWaButton.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
     // Menampilkan modal
     detailModal.style.display = "flex";
