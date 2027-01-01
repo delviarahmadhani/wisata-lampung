@@ -218,7 +218,10 @@ function displayDestinations(data) {
 
         detailButton.setAttribute("aria-label", `Explore More: ${item.name}`);
         detailButton.addEventListener("click", () => showDetail(item));
-        cardImage.addEventListener("click", () => showDetail(item));
+        cardImage.addEventListener("click", () => {
+            detailButton.focus({ preventScroll: true });
+            showDetail(item);
+        });
 
 
         destinationList.appendChild(card);
