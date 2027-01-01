@@ -463,3 +463,6 @@ filterDestinations();
 
 console.log("Explore Lampung berhasil dijalankan!");
 console.log("Jumlah destinasi:", destinations.length);
+
+// Tahun footer mengikuti tahun berjalan
+document.getElementById("footerYear").textContent = new Date().getFullYear();
